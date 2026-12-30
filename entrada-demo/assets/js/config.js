@@ -11,7 +11,7 @@
 window.ENTRADA = {
   // RESTAURANT: "Tisch reservieren"
   // Example: "https://lucidence.ai/api/widget/entrada/page"
-  restaurantBookingUrl: "https://lucidence.ai/api/widget/entrada-hotel-restaurant/page",
+  restaurantBookingUrl: "https://lucidence.ai/api/widget/entrada-hotel-restaurant-b5n1/page",
 
   // HOTEL: "Zimmer anfragen"
   // A lucidence.ai link opens inside the site, any other https link in a new tab.

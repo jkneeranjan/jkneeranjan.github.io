@@ -1,6 +1,7 @@
 // Writes the seven HTML pages into the folder above this one. Needs Node 18 or newer, no packages.
 //   node tools/build.mjs          draft: notice bar on top, hidden from Google
 //   node tools/build.mjs --live   live version: no notice bar, structured data for Google
+//   --base=https://…/             another address for the preview links (default for the draft: entradabielefeld.de)
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -9,7 +10,7 @@ import * as C from './content.mjs';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const LIVE = process.argv.includes('--live');
 const OUT = path.join(ROOT, '..');
-const BASE = LIVE ? 'https://www.entrada-bielefeld.de/' : 'https://jkneeranjan.github.io/entrada-demo/';
+const BASE = (process.argv.find((a) => a.startsWith('--base=')) || '').slice(7) || (LIVE ? 'https://www.entrada-bielefeld.de/' : 'https://entradabielefeld.de/');
 const DIMS = JSON.parse(fs.readFileSync(path.join(ROOT, 'dims.json'), 'utf8'));
 const V = Date.now().toString(36);
 const b = C.betrieb;
@@ -494,7 +495,7 @@ const datenschutz = `
   <h2>Anfragen per Telefon und E-Mail</h2>
   <p>Wenn Sie uns anrufen oder schreiben, verwenden wir Ihre Angaben wie Name, Firma, Adresse, Telefonnummer, E-Mail und die Art der Anfrage nur, um Ihre Anfrage zu beantworten. Wir geben sie nicht ohne Ihre Zustimmung an Dritte weiter.</p>
   <h2>Online-Reservierung</h2>
-  <p>${LIVE ? '' : 'In diesem Entwurf ist die Reservierung eine Vorschau. Was Sie dort eingeben, bleibt in Ihrem Browser und wird weder gesendet noch gespeichert. '}Auf der fertigen Website öffnet sich die Buchungsseite von Lucidence erst, wenn Sie auf „Tisch reservieren“ oder „Zimmer anfragen“ klicken. Anbieter ist die Lucidence AI UG (haftungsbeschränkt), Detmold, die Ihre Reservierungsdaten in unserem Auftrag verarbeitet.</p>
+  <p>${LIVE ? '' : 'In diesem Entwurf ist „Tisch reservieren“ bereits mit der Buchungsseite verbunden: Was Sie dort absenden, wird als Reservierung gesendet und gespeichert. „Zimmer anfragen“ ist noch eine Vorschau, die nichts sendet und nichts speichert. '}Die Buchungsseite von Lucidence öffnet sich erst, wenn Sie auf „Tisch reservieren“${LIVE ? ' oder „Zimmer anfragen“' : ''} klicken. Anbieter ist die Lucidence AI UG (haftungsbeschränkt), Detmold, die Ihre Reservierungsdaten in unserem Auftrag verarbeitet.</p>
   <h2>Ihre Rechte</h2>
   <p>Sie können Auskunft über Ihre gespeicherten Daten verlangen, sie berichtigen oder löschen lassen und der Verarbeitung widersprechen. Außerdem können Sie sich bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen beschweren.</p>
 </div>`;

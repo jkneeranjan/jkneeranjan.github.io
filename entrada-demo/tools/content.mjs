@@ -4,7 +4,7 @@
 export const betrieb = {
   name: 'ENTRADA Hotel-Restaurant',
   inhaber: 'S. Tasic',
-  strasse: 'Walther-Rathenau-Straße 28',
+  strasse: 'Walther-Rathenau-Straße\u00a028',
   ort: '33602 Bielefeld',
   telRestaurant: '0521 520 29 39',
   telRestaurantHref: '+495215202939',

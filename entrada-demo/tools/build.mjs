@@ -73,7 +73,7 @@ ${LIVE ? `<script type="application/ld+json">${jsonld()}</script>` : ''}
 <body class="${cls}">
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 ${LIVE ? '' : `<aside class="entwurf" aria-label="Hinweis zum Entwurf"><p>Website-Entwurf von <a href="https://lucidence.ai" rel="noopener">Lucidence AI</a>. Die offizielle Website finden Sie unter <a href="${b.web}" rel="noopener">entrada-bielefeld.de</a>.</p></aside>`}
-<div id="hinweise"></div>
+<section id="hinweise" aria-label="Aktuelle Hinweise"></section>
 <header class="kopf">
   <div class="kopf__innen">
     <a class="marke" href="index.html" aria-label="ENTRADA, zur Startseite">ENTRADA</a>
@@ -150,12 +150,12 @@ const marke = `<div class="wende">
 const zeiten = `<table class="zeiten">
   <caption class="nurlesen">Öffnungszeiten</caption>
   <tbody>
-    <tr><th scope="row">Restaurant</th><td>Montag bis Samstag<br>11:15 bis 15:00 Uhr und 17:30 bis 23:30 Uhr<br>Sonntag Ruhetag</td></tr>
-    <tr><th scope="row">Hotel</th><td>Montag bis Sonntag<br>11:15 bis 15:00 Uhr und 17:30 bis 23:30 Uhr</td></tr>
+    <tr><th scope="row">Restaurant</th><td>Montag bis Samstag<br>11:15 bis 15:00 Uhr<br>17:30 bis 23:30 Uhr<br>Sonntag Ruhetag</td></tr>
+    <tr><th scope="row">Hotel</th><td>Montag bis Sonntag<br>11:15 bis 15:00 Uhr<br>17:30 bis 23:30 Uhr</td></tr>
   </tbody>
 </table>`;
 
-const karte = `<figure class="karte"><picture><source media="(max-width: 720px)" srcset="assets/img/karte-mobil.svg"><img src="assets/img/karte.svg" width="1400" height="1000" loading="lazy" alt="Karte: Das Entrada liegt an der Walther-Rathenau-Straße, Ecke Werner-Bock-Straße, zwischen Hauptbahnhof, Kesselbrink und Ravensberger Park."></picture><figcaption>Karte: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a></figcaption></figure>`;
+const karte = `<figure class="karte"><picture><source media="(max-width: 720px)" srcset="assets/img/karte-mobil.svg?v=${V}"><img src="assets/img/karte.svg?v=${V}" width="1400" height="1000" loading="lazy" alt="Karte: Das Entrada liegt an der Walther-Rathenau-Straße, Ecke Werner-Bock-Straße, zwischen Hauptbahnhof, Kesselbrink und Ravensberger Park."></picture><figcaption>Karte: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a></figcaption></figure>`;
 const route = `https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent('Hotel und Restaurant Entrada, Walther-Rathenau-Straße 28, 33602 Bielefeld')}`;
 
 const preisliste = `<dl class="preise">${C.zimmer.map((z) => `<div><dt>${z.n}</dt><dd>${z.p.replace(' €', '&nbsp;€')}</dd></div>`).join('')}<div><dt>Frühstück pro Person</dt><dd>15,00&nbsp;€</dd></div></dl>`;

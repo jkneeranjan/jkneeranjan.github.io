@@ -321,7 +321,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .aufruf__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
 .aufruf img { width: 100%; border-radius: 4px; }
 .aufruf p { margin-top: 18px; color: #DCE6F5; }
-.aufruf p a { color: var(--weiss); }
+.aufruf p a:not(.btn) { color: var(--weiss); }
 
 /* Feiern */
 .feierteil { padding-block: var(--luft); display: grid; gap: var(--luft); }
@@ -424,6 +424,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .buchen__teil .btn { grid-column: 1 / -1; }
   .rodiziozeile { grid-template-columns: 1fr; justify-items: start; }
 }
+@media (max-width: 1020px) {
+  .buehne { min-height: 0; background: linear-gradient(#0F172B 0, #17233F 40%, #22315A 72%, #0F172B 100%); }
+  .haus { position: relative; grid-row: 2; right: auto; bottom: auto; left: 50%; height: auto; width: 124vw; margin-left: -72vw; margin-top: -120px; -webkit-mask-image: linear-gradient(0deg, transparent 1%, #000 16%); mask-image: linear-gradient(0deg, transparent 1%, #000 16%); }
+  .buehne__text { grid-row: 1; padding: 48px var(--rand) 0; }
+  .buchen { grid-row: 3; margin-top: -70px; }
+}
 @media (max-width: 960px) {
   .rodizio__raster, .grill__raster, .mittag__raster, .hotelteil__raster, .geschichte__raster, .anfahrt__raster, .ausstattung__raster, .aufruf__raster, .feierteil__raster, .feierteil__raster--um, .kontaktdaten__raster, .textkopf, .eingaenge .rahmen { grid-template-columns: minmax(0, 1fr); }
   .eingaenge__kopf { padding-top: 0; }
@@ -442,14 +448,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); font-size: 1.09rem; }
   .kopf__innen { padding-block: 9px; }
-  .buehne { min-height: 0; background: linear-gradient(#0F172B 0, #17233F 40%, #22315A 72%, #0F172B 100%); }
-  .haus { position: relative; grid-row: 2; right: auto; bottom: auto; left: 50%; height: auto; width: 178vw; margin-left: -113vw; margin-top: -34px; -webkit-mask-image: linear-gradient(0deg, transparent 1%, #000 16%); mask-image: linear-gradient(0deg, transparent 1%, #000 16%); }
+  .haus { width: 178vw; margin-left: -113vw; margin-top: -34px; }
   .nacht { background-image: url(../img/haus-dunkel-1100.webp); }
-  .buehne__text { grid-row: 1; padding: 34px var(--rand) 0; }
+  .buehne__text { padding-top: 34px; }
   .buehne__text h1 { font-size: clamp(2.2rem, 10.4vw, 2.9rem); }
   .buehne__text .vorspann { max-width: 32ch; margin-top: 16px; }
   .status { margin-top: 18px; }
-  .buchen { grid-row: 3; grid-template-columns: 1fr; margin-top: -22px; margin-bottom: 0; }
+  .buchen { grid-template-columns: 1fr; margin-top: -22px; margin-bottom: 0; }
   .buchen__teil { padding: 20px; }
   .buchen__teil + .buchen__teil { border-left: 0; border-top: 1px solid var(--linie); }
   .tore { grid-template-columns: 1fr; gap: 72px; }
@@ -488,6 +493,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .trink:has(.trink__p span:nth-child(2)) .trink__p { gap: 20px; }
   .zimmerliste { grid-template-columns: 1fr; }
   .galerie { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .feste { min-height: 560px; }
+  .feste::before { background: linear-gradient(0deg, rgba(15, 23, 43, .96) 22%, rgba(15, 23, 43, .7) 52%, rgba(15, 23, 43, .12) 86%); }
   .fuss__raster { grid-template-columns: 1fr; }
   .fuss__unten { flex-direction: column; }
   .schritt .reihe { grid-template-columns: 1fr; }
@@ -497,8 +504,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .leiste__a--haupt { background: var(--bernstein); color: var(--nacht); }
 }
 @media (max-width: 420px) {
-  .buchen__teil { grid-template-columns: 1fr; }
+  .buchen__teil { gap: 12px; }
+  .feld input, .feld select { padding-inline: 10px; }
   .zeitwahl__raster { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 340px) {
+  .buchen__teil { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nacht { display: none; }

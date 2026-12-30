@@ -51,6 +51,7 @@
     const heute = zeitenAm(iso);
     const offen = heute.find(([a, b]) => min >= minuten(a) && min < minuten(b));
     const spaeter = heute.find(([a]) => min < minuten(a));
+    if (offen && sonder) return { offen: true, text: sonder.text };
     if (offen) return { offen: true, text: `Jetzt geöffnet bis ${offen[1] === '24:00' ? 'Mitternacht' : `${offen[1]} Uhr`}` };
     if (sonder && spaeter) return { text: sonder.text };
     if (spaeter) return { text: `Heute ab ${spaeter[0]} Uhr geöffnet` };
